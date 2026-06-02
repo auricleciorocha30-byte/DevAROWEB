@@ -200,8 +200,8 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <FeatureCard 
               icon={Smartphone} 
-              title="Menu Digital & PagBank" 
-              description="Atendimento local e delivery com pagamento digital integrado via PagBank. Agilidade total no checkout."
+              title="Menu Digital: PagBank & Mercado Pago" 
+              description="Atendimento local e delivery com pagamento digital integrado via PagBank e Mercado Pago. Agilidade total no checkout."
               isNew
             />
             <FeatureCard 
@@ -315,7 +315,7 @@ export default function App() {
                 <h3 className="text-2xl font-bold font-display">Pagamentos Flexíveis</h3>
               </div>
               <ul className="space-y-4 text-gray-400">
-                <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Pagamentos Digitais:</strong> Integração nativa com PagBank para pagamentos online no cardápio.</span></li>
+                <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Pagamentos Digitais:</strong> Integração nativa com PagBank e Mercado Pago para pagamentos online no cardápio.</span></li>
                 <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Pagamentos Mistos:</strong> Use múltiplos métodos em uma única conta.</span></li>
                 <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Modalidades:</strong> PIX, Cartões, Dinheiro, Vales e Cashback.</span></li>
                 <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Calculadora de Troco:</strong> Agilidade garantida no recebimento em dinheiro.</span></li>
