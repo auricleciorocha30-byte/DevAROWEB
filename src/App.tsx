@@ -201,7 +201,7 @@ export default function App() {
             <FeatureCard 
               icon={Smartphone} 
               title="Menu Digital: PagBank & Mercado Pago" 
-              description="Atendimento local e delivery com pagamento digital integrado via PagBank e Mercado Pago. Agilidade total no checkout."
+              description="Atendimento local e delivery com pagamento integrado via PagBank e Mercado Pago. Com Mercado Pago, o QR Code aparece direto na tela para pagamento instantâneo."
               isNew
             />
             <FeatureCard 
@@ -315,7 +315,7 @@ export default function App() {
                 <h3 className="text-2xl font-bold font-display">Pagamentos Flexíveis</h3>
               </div>
               <ul className="space-y-4 text-gray-400">
-                <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Pagamentos Digitais:</strong> Integração nativa com PagBank e Mercado Pago para pagamentos online no cardápio.</span></li>
+                <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Pagamentos Digitais:</strong> PagBank e Mercado Pago no PDV, atendimento e cardápio. Com Mercado Pago, o QR Code de pagamento é exibido diretamente na tela.</span></li>
                 <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Pagamentos Mistos:</strong> Use múltiplos métodos em uma única conta.</span></li>
                 <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Modalidades:</strong> PIX, Cartões, Dinheiro, Vales e Cashback.</span></li>
                 <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Calculadora de Troco:</strong> Agilidade garantida no recebimento em dinheiro.</span></li>
@@ -382,7 +382,7 @@ export default function App() {
             <FeatureCard 
               icon={FileText} 
               title="Notas Fiscais Automáticas" 
-              description="Emissão simplificada de NF-e e NFC-e integrada via API da FocusNFE diretamente no PDV."
+              description="Emissão de NF-e e NFC-e via API FocusNFE. Requer conta na Focus para emissão ilimitada através do sistema DevARO."
               isNew
             />
             <FeatureCard 
