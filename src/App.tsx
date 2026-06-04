@@ -116,6 +116,9 @@ const PricingPlan = ({
         <span className="text-5xl font-bold text-white">{price}</span>
         <span className="text-sm text-gray-400">/mês</span>
       </div>
+      <div className="bg-brand-cyan/10 text-brand-cyan text-[10px] font-bold px-2 py-0.5 rounded-full w-fit uppercase tracking-tighter">
+        7 Dias Grátis para testar
+      </div>
     </div>
     
     <div className="space-y-4">
@@ -515,7 +518,7 @@ export default function App() {
           <div className="text-center mb-16 flex flex-col items-center gap-4">
             <span className="text-brand-cyan font-semibold tracking-wider uppercase text-xs">🚀 UM SISTEMA QUE CRESCE COM SEU RESTAURANTE!</span>
             <h2 className="text-4xl md:text-5xl font-bold font-display max-w-3xl">Planos sob medida para o seu sucesso</h2>
-            <p className="text-gray-400 max-w-2xl text-lg">Tudo que você precisa para organizar pedidos, cozinha e delivery em um só lugar.</p>
+            <p className="text-gray-400 max-w-2xl text-lg">Tudo que você precisa para organizar pedidos, cozinha e delivery em um só lugar. <span className="text-brand-cyan font-bold block mt-2">Experimente qualquer plano grátis por 7 dias!</span></p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
