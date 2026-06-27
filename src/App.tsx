@@ -26,7 +26,9 @@ import {
   Barcode,
   Wallet,
   History,
-  FileText
+  FileText,
+  Clock,
+  Calendar
 } from "lucide-react";
 import { useState } from "react";
 
@@ -174,6 +176,307 @@ const PricingPlan = ({
   </motion.div>
 );
 
+const InteractiveShowcase = () => {
+  const [activeTab, setActiveTab] = useState<"mercado_pago" | "automacao">("mercado_pago");
+  const [mpView, setMpView] = useState<"pdv" | "atendente" | "cardapio">("cardapio");
+  const [qrGenerated, setQrGenerated] = useState(false);
+  const [isStoreOpen, setIsStoreOpen] = useState(true);
+  const [selectedDay, setSelectedDay] = useState("seg");
+
+  const businessHours: Record<string, { open: string; close: string; active: boolean }> = {
+    seg: { open: "18:00", close: "23:00", active: true },
+    ter: { open: "18:00", close: "23:00", active: true },
+    qua: { open: "18:00", close: "23:00", active: true },
+    qui: { open: "18:00", close: "23:00", active: true },
+    sex: { open: "18:00", close: "00:00", active: true },
+    sab: { open: "11:00", close: "00:00", active: true },
+    dom: { open: "11:00", close: "23:00", active: true },
+  };
+
+  return (
+    <section className="py-20 px-6 bg-gradient-to-b from-transparent to-brand-blue/5 relative overflow-hidden">
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-brand-cyan/10 blur-[120px] rounded-full pointer-events-none"></div>
+      <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-brand-blue/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-12">
+          <span className="text-brand-cyan font-semibold tracking-wider uppercase text-xs px-3 py-1 bg-brand-cyan/10 rounded-full">Inovação na Prática</span>
+          <h2 className="text-4xl md:text-5xl font-bold font-display mt-4">Experimente os Recursos em Ação</h2>
+          <p className="text-gray-400 max-w-2xl mx-auto mt-2 text-base">
+            Desenvolvemos tecnologias de ponta para automatizar sua rotina e otimizar suas vendas. Veja como funciona em tempo real.
+          </p>
+        </div>
+
+        <div className="flex justify-center gap-4 mb-10">
+          <button
+            onClick={() => setActiveTab("mercado_pago")}
+            className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center gap-2 border ${activeTab === "mercado_pago" ? "bg-brand-cyan text-brand-dark border-brand-cyan shadow-lg shadow-brand-cyan/20" : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10"}`}
+          >
+            <CreditCard size={18} />
+            Pagamento Mercado Pago
+          </button>
+          <button
+            onClick={() => setActiveTab("automacao")}
+            className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center gap-2 border ${activeTab === "automacao" ? "bg-brand-cyan text-brand-dark border-brand-cyan shadow-lg shadow-brand-cyan/20" : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10"}`}
+          >
+            <Clock size={18} />
+            Automação de Horários
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            {activeTab === "mercado_pago" ? (
+              <div className="flex flex-col gap-5">
+                <span className="text-[11px] font-bold text-brand-cyan uppercase tracking-wider">Passo a Passo</span>
+                <h3 className="text-2xl font-bold font-display text-white">QR Code Direto na Tela</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">
+                  Diga adeus à lentidão no checkout. Ative o pagamento digital e exiba o QR Code Pix do Mercado Pago diretamente na tela do seu cliente. Funciona de forma totalmente integrada no PDV, painel de atendimento e cardápio digital (interno e externo).
+                </p>
+                
+                <div className="flex flex-col gap-2 mt-2">
+                  <p className="text-xs text-gray-500 font-semibold uppercase">Selecione o canal para simular:</p>
+                  <div className="grid grid-cols-3 gap-2 bg-white/5 p-1 rounded-xl border border-white/5">
+                    {(["pdv", "atendente", "cardapio"] as const).map((v) => (
+                      <button
+                        key={v}
+                        onClick={() => {
+                          setMpView(v);
+                          setQrGenerated(false);
+                        }}
+                        className={`py-2 px-3 rounded-lg text-xs font-semibold capitalize transition-all ${mpView === v ? "bg-brand-blue text-white" : "text-gray-400 hover:text-white"}`}
+                      >
+                        {v === "pdv" ? "PDV Balcão" : v === "atendente" ? "Atendente" : "Cardápio"}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                  <h4 className="text-sm font-semibold text-white flex items-center gap-2 mb-2">
+                    <CheckCircle2 size={16} className="text-brand-cyan" />
+                    Tecnologia Unificada
+                  </h4>
+                  <p className="text-xs text-gray-400 leading-relaxed">
+                    Seja no balcão físico, no tablet do garçom ou no smartphone do próprio cliente em casa, o fluxo de pagamento é instantâneo e atualiza o pedido automaticamente no painel da cozinha.
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => setQrGenerated(true)}
+                  className="bg-brand-cyan hover:bg-white text-brand-dark py-3.5 px-6 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2 mt-2"
+                >
+                  <QrCode size={18} />
+                  Simular Geração de QR Code
+                </button>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-5">
+                <span className="text-[11px] font-bold text-brand-cyan uppercase tracking-wider">Gestão Inteligente</span>
+                <h3 className="text-2xl font-bold font-display text-white">Automação de Horários</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">
+                  Evite dores de cabeça com pedidos chegando fora do expediente ou reclamações de clientes. Com a automação de horários, seus cardápios digitais e canais abrem e fecham sozinhos, de forma precisa e automática.
+                </p>
+
+                <div className="flex flex-col gap-2 mt-2">
+                  <p className="text-xs text-gray-500 font-semibold uppercase">Dias da Semana & Horários:</p>
+                  <div className="grid grid-cols-7 gap-1 bg-white/5 p-1 rounded-xl border border-white/5">
+                    {Object.keys(businessHours).map((day) => (
+                      <button
+                        key={day}
+                        onClick={() => setSelectedDay(day)}
+                        className={`py-2 rounded-lg text-xs font-semibold uppercase transition-all ${selectedDay === day ? "bg-brand-cyan text-brand-dark" : "text-gray-400 hover:text-white"}`}
+                      >
+                        {day}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="p-3 bg-white/5 rounded-xl border border-white/5 flex justify-between items-center text-xs mt-1">
+                    <span className="text-gray-400 capitalize font-medium">Horário ({selectedDay}):</span>
+                    <span className="text-white font-bold">{businessHours[selectedDay].open} às {businessHours[selectedDay].close}</span>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col gap-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-semibold text-white flex items-center gap-2">
+                      <Clock size={16} className="text-brand-cyan" />
+                      Status da Loja Simulado
+                    </span>
+                    <div className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${isStoreOpen ? "bg-green-500/10 text-green-400 border border-green-500/20" : "bg-red-500/10 text-red-400 border border-red-500/20"}`}>
+                      {isStoreOpen ? "Aberto" : "Fechado"}
+                    </div>
+                  </div>
+                  <p className="text-xs text-gray-400 leading-relaxed">
+                    Você pode forçar manualmente o fechamento ou deixar no automático. Altere o botão abaixo para ver o comportamento do cardápio digital do cliente.
+                  </p>
+                  <button
+                    onClick={() => setIsStoreOpen(!isStoreOpen)}
+                    className={`py-2 px-4 rounded-lg text-xs font-bold transition-all border ${isStoreOpen ? "bg-red-500/10 text-red-400 border-red-500/20 hover:bg-red-500/20" : "bg-green-500/10 text-green-400 border-green-500/20 hover:bg-green-500/20"}`}
+                  >
+                    {isStoreOpen ? "Simular Fechamento da Loja" : "Simular Abertura da Loja"}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-7 flex justify-center">
+            <div className="w-full max-w-[480px] bg-brand-dark border-4 border-white/10 rounded-[2.5rem] shadow-2xl overflow-hidden relative aspect-[9/16] flex flex-col">
+              <div className="absolute top-2 left-1/2 -translate-x-1/2 w-32 h-5 bg-white/10 rounded-full z-20 flex items-center justify-center">
+                <div className="w-2 h-2 bg-black rounded-full mr-2"></div>
+                <div className="w-12 h-1 bg-black rounded-full"></div>
+              </div>
+
+              <div className="bg-white/5 px-6 pt-8 pb-3 border-b border-white/10 flex justify-between items-center">
+                <span className="text-[11px] font-mono text-gray-400">DevARO App v4.0</span>
+                <span className="text-[11px] font-mono text-brand-cyan flex items-center gap-1">
+                  <span className="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
+                  Conectado
+                </span>
+              </div>
+
+              <div className="flex-1 p-6 flex flex-col justify-between overflow-y-auto bg-gradient-to-b from-white/[0.01] to-transparent">
+                {activeTab === "mercado_pago" ? (
+                  <div className="flex-1 flex flex-col">
+                    <div className="mb-4 flex items-center justify-between">
+                      <span className="text-xs text-gray-400 font-bold uppercase tracking-wider">
+                        {mpView === "pdv" ? "💻 PDV Frente de Caixa" : mpView === "atendente" ? "📱 Tablet Atendente" : "🌐 Cardápio Delivery"}
+                      </span>
+                      <span className="text-[10px] bg-brand-cyan/20 text-brand-cyan px-2 py-0.5 rounded-full font-bold">Mercado Pago Ativo</span>
+                    </div>
+
+                    <div className="bg-white/5 p-4 rounded-2xl border border-white/5 flex flex-col gap-3 flex-1 justify-center">
+                      <div className="flex items-center justify-between border-b border-white/5 pb-2">
+                        <span className="text-xs text-gray-400">Pedido #2948</span>
+                        <span className="text-xs text-white font-bold">R$ 48,90</span>
+                      </div>
+                      
+                      <div className="space-y-1.5">
+                        <div className="flex justify-between text-xs">
+                          <span className="text-gray-400">1x Combo Burguer Duplo</span>
+                          <span className="text-white">R$ 38,90</span>
+                        </div>
+                        <div className="flex justify-between text-xs">
+                          <span className="text-gray-400">1x Refrigerante Lata</span>
+                          <span className="text-white">R$ 10,00</span>
+                        </div>
+                      </div>
+
+                      {qrGenerated ? (
+                        <motion.div 
+                          initial={{ opacity: 0, scale: 0.9 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          className="mt-4 p-4 bg-white rounded-xl flex flex-col items-center gap-2"
+                        >
+                          <div className="w-32 h-32 bg-gray-100 rounded-lg flex items-center justify-center p-2">
+                            <div className="grid grid-cols-5 gap-1 w-full h-full opacity-90">
+                              {[...Array(25)].map((_, i) => (
+                                <div 
+                                  key={i} 
+                                  className={`rounded-sm ${
+                                    i === 0 || i === 1 || i === 2 || i === 4 || i === 5 || i === 9 || i === 10 || i === 14 || i === 15 || i === 16 || i === 19 || i === 20 || i === 22 || i === 24
+                                      ? "bg-brand-dark" 
+                                      : "bg-transparent"
+                                  }`}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                          <span className="text-[10px] font-bold text-gray-800 uppercase tracking-wide">Pague com Pix Mercado Pago</span>
+                          <div className="w-full bg-gray-100 rounded-full h-1 overflow-hidden mt-1">
+                            <motion.div 
+                              initial={{ width: "100%" }}
+                              animate={{ width: "0%" }}
+                              transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                              className="bg-brand-blue h-full"
+                            />
+                          </div>
+                          <span className="text-[8px] text-gray-500 font-mono">Expira em 15s</span>
+                        </motion.div>
+                      ) : (
+                        <div className="mt-4 p-6 border-2 border-dashed border-white/10 rounded-xl flex flex-col items-center justify-center text-center gap-2 flex-1">
+                          <QrCode size={40} className="text-gray-500" />
+                          <p className="text-xs text-gray-400 font-semibold">Aguardando geração do pagamento</p>
+                          <p className="text-[10px] text-gray-500">Clique em "Simular Geração de QR Code" ao lado para ver o QR Code surgindo na tela</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex-1 flex flex-col justify-between">
+                    <div className="mb-4 flex items-center justify-between">
+                      <span className="text-xs text-gray-400 font-bold uppercase tracking-wider">🌐 Cardápio do Cliente</span>
+                      <span className="text-[10px] bg-brand-cyan/20 text-brand-cyan px-2 py-0.5 rounded-full font-bold">Automatizado</span>
+                    </div>
+
+                    {isStoreOpen ? (
+                      <motion.div 
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="flex-1 flex flex-col gap-4"
+                      >
+                        <div className="h-24 bg-gradient-to-r from-brand-blue/30 to-brand-cyan/30 rounded-2xl p-4 flex flex-col justify-end">
+                          <span className="bg-green-500 text-brand-dark font-bold text-[9px] uppercase px-2 py-0.5 rounded-full w-fit mb-1">Aberto Agora</span>
+                          <h4 className="text-sm font-bold text-white">DevARO Gourmet</h4>
+                        </div>
+
+                        <div className="space-y-3">
+                          <p className="text-[10px] text-gray-500 font-bold uppercase">Destaques do Cardápio</p>
+                          
+                          {[
+                            { name: "Smashed Bacon", desc: "Blend de 150g, muito bacon, queijo cheddar", price: "R$ 32,00" },
+                            { name: "Veggie Burguer", desc: "Blend de grão de bico, alface, tomate", price: "R$ 29,00" }
+                          ].map((item, idx) => (
+                            <div key={idx} className="bg-white/5 p-3 rounded-xl border border-white/5 flex justify-between items-center">
+                              <div>
+                                <h5 className="text-xs font-bold text-white">{item.name}</h5>
+                                <p className="text-[10px] text-gray-400 mt-0.5">{item.desc}</p>
+                              </div>
+                              <span className="text-xs font-bold text-brand-cyan">{item.price}</span>
+                            </div>
+                          ))}
+                        </div>
+                        
+                        <div className="bg-green-500/10 p-3 rounded-xl border border-green-500/10 text-center text-[11px] text-green-400 font-semibold mt-auto">
+                          ✅ Aproveite! Estamos aceitando pedidos online.
+                        </div>
+                      </motion.div>
+                    ) : (
+                      <motion.div 
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="flex-1 flex flex-col items-center justify-center text-center p-6 bg-white/[0.02] rounded-2xl border border-white/5 gap-4"
+                      >
+                        <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center text-red-400 border border-red-500/20">
+                          <Clock size={32} />
+                        </div>
+                        <h4 className="text-base font-bold text-white">Estabelecimento Fechado</h4>
+                        <p className="text-xs text-gray-400 leading-relaxed">
+                          Nosso expediente encerrou. O sistema DevARO desativou automaticamente os pedidos online para garantir a integridade da operação.
+                        </p>
+                        <div className="bg-brand-cyan/5 border border-brand-cyan/15 px-3 py-2 rounded-xl text-[10px] text-brand-cyan font-semibold">
+                          🕒 Abrimos amanhã às 11:00
+                        </div>
+                      </motion.div>
+                    )}
+                  </div>
+                )}
+
+                <div className="mt-6 pt-3 border-t border-white/5 text-center flex justify-around text-gray-500 text-[10px]">
+                  <span>🏠 Início</span>
+                  <span className="text-brand-cyan">📋 Cardápio</span>
+                  <span>👤 Perfil</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -282,6 +585,9 @@ export default function App() {
         </div>
       </section>
 
+      {/* Interactive Showcase */}
+      <InteractiveShowcase />
+
       {/* 1. Experiência do Cliente */}
       <section id="cliente" className="py-24 px-6 bg-white/[0.02]">
         <div className="max-w-7xl mx-auto">
@@ -293,8 +599,8 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <FeatureCard 
               icon={Smartphone} 
-              title="Menu Digital: PagBank & Mercado Pago" 
-              description="Atendimento local e delivery com pagamento integrado via PagBank e Mercado Pago. Com Mercado Pago, o QR Code aparece direto na tela para pagamento instantâneo."
+              title="Menu Digital: Mercado Pago" 
+              description="Atendimento local e delivery com pagamento integrado via Mercado Pago. O QR Code de pagamento aparece direto na tela, funcionando de forma unificada no PDV, painel de atendimento e cardápio digital."
               isNew
             />
             <FeatureCard 
@@ -408,7 +714,7 @@ export default function App() {
                 <h3 className="text-2xl font-bold font-display">Pagamentos Flexíveis</h3>
               </div>
               <ul className="space-y-4 text-gray-400">
-                <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Pagamentos Digitais:</strong> PagBank e Mercado Pago no PDV, atendimento e cardápio. Com Mercado Pago, o QR Code de pagamento é exibido diretamente na tela.</span></li>
+                <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Pagamento Digital:</strong> Mercado Pago integrado no PDV, painel do atendente e cardápios interno/externo com exibição do QR Code direto na tela.</span></li>
                 <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Pagamentos Mistos:</strong> Use múltiplos métodos em uma única conta.</span></li>
                 <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Modalidades:</strong> PIX, Cartões, Dinheiro, Vales e Cashback.</span></li>
                 <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Calculadora de Troco:</strong> Agilidade garantida no recebimento em dinheiro.</span></li>
@@ -479,6 +785,12 @@ export default function App() {
               isNew
             />
             <FeatureCard 
+              icon={Clock} 
+              title="Automação de Horários" 
+              description="Abertura e fechamento automatizados dos cardápios e canais de atendimento de acordo com os horários programados."
+              isNew
+            />
+            <FeatureCard 
               icon={LayoutDashboard} 
               title="Dashboard Administrativo" 
               description="Visão geral de vendas, pedidos e desempenho da empresa em gráficos intuitivos."
@@ -533,6 +845,7 @@ export default function App() {
               price="99,90" 
               users="Até 4 usuários" 
               orders="Até 250 pedidos/mês"
+              extraFeatures={["Automação de Horários"]}
               highlight
             />
             <PricingPlan 
@@ -540,7 +853,7 @@ export default function App() {
               price="149,90" 
               users="Até 5 usuários" 
               orders="Alta capacidade"
-              extraFeatures={["Pagamento Digital", "NFC-e"]}
+              extraFeatures={["Pagamento Digital (Mercado Pago)", "NFC-e", "Automação de Horários"]}
             />
           </div>
 
