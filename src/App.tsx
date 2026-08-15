@@ -28,7 +28,8 @@ import {
   History,
   FileText,
   Clock,
-  Calendar
+  Calendar,
+  TrendingUp
 } from "lucide-react";
 import { useState } from "react";
 
@@ -796,6 +797,12 @@ export default function App() {
               description="Visão geral de vendas, pedidos e desempenho da empresa em gráficos intuitivos."
             />
             <FeatureCard 
+              icon={TrendingUp} 
+              title="Cálculo de Lucro & Relatórios" 
+              description="Acompanhe sua margem real com relatórios detalhados de lucratividade por produto e período."
+              isNew
+            />
+            <FeatureCard 
               icon={Store} 
               title="Inventário e Catálogo" 
               description="Controle de produtos, preços, categorias e disponibilidade em tempo real."
@@ -845,7 +852,7 @@ export default function App() {
               price="99,90" 
               users="Até 4 usuários" 
               orders="Até 250 pedidos/mês"
-              extraFeatures={["Automação de Horários"]}
+              extraFeatures={["Automação de Horários", "Relatórios de Lucro"]}
               highlight
             />
             <PricingPlan 
@@ -853,7 +860,7 @@ export default function App() {
               price="149,90" 
               users="Até 5 usuários" 
               orders="Alta capacidade"
-              extraFeatures={["Pagamento Digital (Mercado Pago)", "NFC-e", "Automação de Horários"]}
+              extraFeatures={["Pagamento Digital (Mercado Pago)", "NFC-e", "Automação de Horários", "Relatórios de Lucro Avançados"]}
             />
           </div>
 
