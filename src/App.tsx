@@ -29,7 +29,8 @@ import {
   FileText,
   Clock,
   Calendar,
-  TrendingUp
+  TrendingUp,
+  Tag
 } from "lucide-react";
 import { useState } from "react";
 
@@ -703,6 +704,7 @@ export default function App() {
                 <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Busca Inteligente:</strong> Localização por nome, categoria ou código de barras.</span></li>
                 <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Venda por Peso:</strong> Integração nativa via Web Serial API para balanças USB/Serial.</span></li>
                 <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Baixa Automática:</strong> Atualização de estoque em tempo real a cada venda.</span></li>
+                <li className="flex gap-3"><CheckCircle2 size={18} className="text-brand-cyan shrink-0" /> <span><strong className="text-white">Etiquetas:</strong> Geração instantânea de etiquetas de preço e gôndola via Gerador de Etiquetas.</span></li>
               </ul>
             </div>
 
@@ -781,8 +783,8 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <FeatureCard 
               icon={FileText} 
-              title="Notas Fiscais Automáticas" 
-              description="Emissão de NF-e e NFC-e via API FocusNFE. Requer conta na Focus para emissão ilimitada através do sistema DevARO."
+              title="Notas Fiscais & Reforma Tributária" 
+              description="Emissão de NF-e e NFC-e via API FocusNFE, já atualizada com as normas da Reforma Tributária. Requer conta na Focus para emissão ilimitada."
               isNew
             />
             <FeatureCard 
@@ -800,6 +802,12 @@ export default function App() {
               icon={TrendingUp} 
               title="Cálculo de Lucro & Relatórios" 
               description="Acompanhe sua margem real com relatórios detalhados de lucratividade por produto e período."
+              isNew
+            />
+            <FeatureCard 
+              icon={Tag} 
+              title="Gerador de Etiquetas" 
+              description="Criação de etiquetas de gôndola, lacres de segurança e códigos de barras. Compatível com impressoras térmicas (Zebra, Elgin) e folhas A4 Pimaco."
               isNew
             />
             <FeatureCard 
@@ -852,7 +860,7 @@ export default function App() {
               price="99,90" 
               users="Até 4 usuários" 
               orders="Até 250 pedidos/mês"
-              extraFeatures={["Automação de Horários", "Relatórios de Lucro"]}
+              extraFeatures={["Automação de Horários", "Relatórios de Lucro", "Gerador de Etiquetas"]}
               highlight
             />
             <PricingPlan 
@@ -860,7 +868,7 @@ export default function App() {
               price="149,90" 
               users="Até 5 usuários" 
               orders="Alta capacidade"
-              extraFeatures={["Pagamento Digital (Mercado Pago)", "NFC-e", "Automação de Horários", "Relatórios de Lucro Avançados"]}
+              extraFeatures={["Pagamento Digital (Mercado Pago)", "NFC-e (Reforma Tributária)", "Automação de Horários", "Relatórios de Lucro Avançados", "Gerador de Etiquetas Pro"]}
             />
           </div>
 
