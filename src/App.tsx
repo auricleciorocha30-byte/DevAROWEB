@@ -87,97 +87,6 @@ const SectionTitle = ({ subtitle, title, description }: { subtitle: string, titl
   </div>
 );
 
-const PricingPlan = ({ 
-  name, 
-  price, 
-  users, 
-  orders, 
-  highlight, 
-  extraFeatures = [] 
-}: { 
-  name: string, 
-  price: string, 
-  users: string, 
-  orders: string, 
-  highlight?: boolean,
-  extraFeatures?: string[]
-}) => (
-  <motion.div 
-    whileHover={{ y: -5 }}
-    className={`glass p-8 rounded-3xl flex flex-col gap-6 relative overflow-hidden transition-all duration-500 ${highlight ? 'border-brand-cyan/50 shadow-[0_0_40px_-15px_rgba(14,165,233,0.2)] scale-105 z-10' : 'hover:border-white/20'}`}
-  >
-    {highlight && (
-      <div className="absolute top-4 right-[-35px] bg-brand-cyan text-brand-dark px-10 py-1 rotate-45 text-[10px] font-bold uppercase tracking-widest shadow-lg">
-        Recomendado
-      </div>
-    )}
-    <div className="flex flex-col gap-2">
-      <h3 className={`text-2xl font-bold font-display uppercase tracking-wider flex items-center gap-2 ${highlight ? 'text-brand-cyan' : 'text-white'}`}>
-        {name} {name === "PRO" && "⭐"}
-      </h3>
-      <div className="flex items-baseline gap-1">
-        <span className="text-sm font-medium text-gray-400">R$</span>
-        <span className="text-5xl font-bold text-white">{price}</span>
-        <span className="text-sm text-gray-400">/mês</span>
-      </div>
-      <div className="bg-brand-cyan/10 text-brand-cyan text-[10px] font-bold px-2 py-0.5 rounded-full w-fit uppercase tracking-tighter">
-        7 Dias Grátis para testar
-      </div>
-    </div>
-    
-    <div className="space-y-4">
-      <div className="flex items-center gap-3 text-white/90">
-        <div className="w-8 h-8 rounded-lg bg-brand-blue/20 flex items-center justify-center text-brand-cyan shrink-0">
-          <Users size={16} />
-        </div>
-        <span className="text-sm font-medium">{users}</span>
-      </div>
-      <div className="flex items-center gap-3 text-white/90">
-        <div className="w-8 h-8 rounded-lg bg-brand-blue/20 flex items-center justify-center text-brand-cyan shrink-0">
-          <ClipboardList size={16} />
-        </div>
-        <span className="text-sm font-medium">{orders}</span>
-      </div>
-      {extraFeatures.map((feat, i) => (
-        <div key={i} className="flex items-center gap-3 text-white/90">
-          <div className="w-8 h-8 rounded-lg bg-brand-blue/20 flex items-center justify-center text-brand-cyan shrink-0">
-            <CheckCircle2 size={16} />
-          </div>
-          <span className="text-sm font-medium">{feat}</span>
-        </div>
-      ))}
-    </div>
-
-    <hr className="border-white/5" />
-
-    <div className="space-y-3">
-      <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Recursos essenciais incluídos:</p>
-      <div className="grid grid-cols-1 gap-2">
-        <div className="flex items-center gap-2 text-[12px] text-gray-400">
-          <CheckCircle2 size={12} className="text-brand-cyan" />
-          <span>Cardápio Digital & QR Code</span>
-        </div>
-        <div className="flex items-center gap-2 text-[12px] text-gray-400">
-          <CheckCircle2 size={12} className="text-brand-cyan" />
-          <span>Painel da Cozinha & Gestão de Pedidos</span>
-        </div>
-        <div className="flex items-center gap-2 text-[12px] text-gray-400">
-          <CheckCircle2 size={12} className="text-brand-cyan" />
-          <span>Delivery Próprio & PDV Completo</span>
-        </div>
-      </div>
-    </div>
-
-    <a 
-      href="https://wa.me/5585987582159" 
-      target="_blank"
-      className={`mt-auto py-4 rounded-2xl font-bold transition-all text-center ${highlight ? 'bg-brand-cyan text-brand-dark hover:bg-white shadow-lg' : 'bg-white/5 hover:bg-white text-white hover:text-brand-dark border border-white/10'}`}
-    >
-      Ativar Agora
-    </a>
-  </motion.div>
-);
-
 const InteractiveShowcase = () => {
   const [activeTab, setActiveTab] = useState<"mercado_pago" | "automacao">("mercado_pago");
   const [mpView, setMpView] = useState<"pdv" | "atendente" | "cardapio">("cardapio");
@@ -504,7 +413,6 @@ export default function App() {
             <button onClick={() => scrollToSection("operacional")} className="text-sm font-medium hover:text-brand-cyan transition-colors">Operacional</button>
             <button onClick={() => scrollToSection("pdv")} className="text-sm font-medium hover:text-brand-cyan transition-colors">PDV</button>
             <button onClick={() => scrollToSection("admin")} className="text-sm font-medium hover:text-brand-cyan transition-colors">Admin</button>
-            <button onClick={() => scrollToSection("planos")} className="text-sm font-medium hover:text-brand-cyan transition-colors">Planos</button>
             <button onClick={() => scrollToSection("tecnico")} className="text-sm font-medium hover:text-brand-cyan transition-colors">Diferenciais</button>
             <a 
               href="https://wa.me/5585987582159" 
@@ -531,7 +439,6 @@ export default function App() {
             <button onClick={() => scrollToSection("operacional")} className="text-left py-2">Operacional</button>
             <button onClick={() => scrollToSection("pdv")} className="text-left py-2">PDV</button>
             <button onClick={() => scrollToSection("admin")} className="text-left py-2">Admin</button>
-            <button onClick={() => scrollToSection("planos")} className="text-left py-2">Planos</button>
             <button onClick={() => scrollToSection("tecnico")} className="text-left py-2">Diferenciais</button>
             <a 
               href="https://wa.me/5585987582159" 
@@ -835,53 +742,6 @@ export default function App() {
               title="Super Admin" 
               description="Gerencie múltiplas unidades ou franquias a partir de um único portal centralizado."
             />
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Diferenciais Técnicos */}
-      <section id="planos" className="py-24 px-6 bg-brand-blue/5">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16 flex flex-col items-center gap-4">
-            <span className="text-brand-cyan font-semibold tracking-wider uppercase text-xs">🚀 UM SISTEMA QUE CRESCE COM SEU RESTAURANTE!</span>
-            <h2 className="text-4xl md:text-5xl font-bold font-display max-w-3xl">Planos sob medida para o seu sucesso</h2>
-            <p className="text-gray-400 max-w-2xl text-lg">Tudo que você precisa para organizar pedidos, cozinha e delivery em um só lugar. <span className="text-brand-cyan font-bold block mt-2">Experimente qualquer plano grátis por 7 dias!</span></p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <PricingPlan 
-              name="START 🔥" 
-              price="59,90" 
-              users="2 usuários" 
-              orders="Até 80 pedidos/mês" 
-            />
-            <PricingPlan 
-              name="PRO" 
-              price="99,90" 
-              users="Até 4 usuários" 
-              orders="Até 250 pedidos/mês"
-              extraFeatures={["Automação de Horários", "Relatórios de Lucro", "Gerador de Etiquetas"]}
-              highlight
-            />
-            <PricingPlan 
-              name="PREMIUM 🔥" 
-              price="149,90" 
-              users="Até 5 usuários" 
-              orders="Alta capacidade"
-              extraFeatures={["Pagamento Digital (Mercado Pago)", "NFC-e (Reforma Tributária)", "Automação de Horários", "Relatórios de Lucro Avançados", "Gerador de Etiquetas Pro"]}
-            />
-          </div>
-
-          <div className="mt-20 glass p-8 rounded-3xl text-center flex flex-col items-center gap-6 border-brand-cyan/20">
-            <h3 className="text-2xl font-bold font-display">💥 Pare de perder pedidos no WhatsApp!</h3>
-            <a 
-              href="https://wa.me/5585987582159" 
-              target="_blank"
-              className="flex flex-col sm:flex-row items-center gap-3 text-brand-cyan hover:text-white transition-colors text-xl font-bold"
-            >
-              <Smartphone className="animate-pulse hidden sm:block" /> 
-              <span>📲 Chame agora e veja funcionando.</span>
-            </a>
           </div>
         </div>
       </section>
