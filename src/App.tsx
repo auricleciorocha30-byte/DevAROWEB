@@ -30,7 +30,9 @@ import {
   Clock,
   Calendar,
   TrendingUp,
-  Tag
+  Tag,
+  BookOpen,
+  ChevronRight
 } from "lucide-react";
 import { useState } from "react";
 
@@ -388,6 +390,157 @@ const InteractiveShowcase = () => {
   );
 };
 
+const TutorialSection = () => {
+  const [activeTopic, setActiveTopic] = useState(0);
+
+  const topics = [
+    {
+      title: "1. Primeiros Passos",
+      content: {
+        objective: "Configure a loja antes de iniciar as vendas. Isso garante que cardápio, pedidos, pagamentos, delivery e relatórios funcionem de forma integrada.",
+        steps: [
+          "Acesse as configurações da loja.",
+          "Cadastre nome, logo, endereço e redes sociais.",
+          "Configure horários de funcionamento.",
+          "Defina taxas de serviço e delivery, inclusive por bairro quando necessário.",
+          "Salve e revise os dados."
+        ]
+      }
+    },
+    {
+      title: "2. Cardápio & Combos",
+      content: {
+        objective: "Organize seus produtos em categorias e crie ofertas irresistíveis.",
+        sections: [
+          { subtitle: "Categorias", text: "Crie categorias para organizar os produtos, facilitando a navegação no cardápio digital e o lançamento de pedidos." },
+          { subtitle: "Produtos", text: "Cadastre nome, foto, descrição e preço de cada item no sistema." },
+          { subtitle: "Complementos", text: "Adicione opções extras e adicionais quando o produto permitir personalização (Ex: bordas, molhos)." },
+          { subtitle: "Combos", text: "Monte combinações de produtos para vender conjuntos de itens com uma oferta específica." }
+        ]
+      }
+    },
+    {
+      title: "3. Realizando Vendas",
+      content: {
+        objective: "O coração da sua operação. Aprenda a lançar pedidos com agilidade no PDV.",
+        steps: [
+          "Abra o PDV e selecione os produtos desejados.",
+          "Inclua observações ou adicionais, quando necessário.",
+          "Confira o pedido e selecione a forma de pagamento (Dinheiro, Cartão ou Pix).",
+          "Finalize a venda. O sistema permite geração de QR Code para pagamento via Mercado Pago.",
+          "Utilize a opção de impressão para emitir o cupom em impressoras térmicas compatíveis."
+        ]
+      }
+    },
+    {
+      title: "4. Cozinha & Delivery",
+      content: {
+        objective: "Acompanhe a produção e gerencie as entregas em tempo real para evitar atrasos.",
+        sections: [
+          { subtitle: "Painel da Cozinha", text: "Organize a produção usando os estados: Em Preparo e Pronto. Pedidos chegam em tempo real." },
+          { subtitle: "Painel de TV", text: "Apresente aos clientes o andamento dos pedidos, com informações como Sendo Preparado e Pronto para Retirada." },
+          { subtitle: "Painel do Garçom", text: "Otimizado para tablets e celulares, permitindo lançar e acompanhar pedidos diretamente no atendimento." },
+          { subtitle: "Painel de Delivery", text: "Use o painel para acompanhar e organizar as entregas, facilitando o trabalho dos entregadores." }
+        ]
+      }
+    },
+    {
+      title: "5. Relatórios & Etiquetas",
+      content: {
+        objective: "Analise seus resultados e profissionalize seu catálogo com etiquetas personalizadas.",
+        sections: [
+          { subtitle: "Dashboard Administrativo", text: "Acompanhe vendas e faturamento por dia, mês ou período personalizado para identificar oportunidades." },
+          { subtitle: "Relatório de Cancelamentos", text: "Consulte cancelamentos e seus motivos para identificar falhas recorrentes e melhorar os processos." },
+          { subtitle: "Gerador de Etiquetas", text: "Crie etiquetas personalizadas com códigos de barras, QR Codes e informações detalhadas de produtos." }
+        ]
+      }
+    }
+  ];
+
+  return (
+    <section id="tutorial" className="py-24 px-6 relative overflow-hidden bg-brand-blue/5">
+      <div className="max-w-7xl mx-auto">
+        <SectionTitle 
+          subtitle="Suporte ao Lojista" 
+          title="Tutorial Completo do Sistema" 
+          description="Manual prático para operação do seu estabelecimento. Aprenda a dominar todas as ferramentas do DevARO Nuvem de forma simples."
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Sidebar */}
+          <div className="lg:col-span-4 flex flex-col gap-2">
+            {topics.map((topic, idx) => (
+              <button
+                key={idx}
+                onClick={() => setActiveTopic(idx)}
+                className={`flex items-center justify-between p-5 rounded-2xl border transition-all text-left ${activeTopic === idx ? "bg-brand-cyan text-brand-dark border-brand-cyan shadow-lg shadow-brand-cyan/20" : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10"}`}
+              >
+                <span className="font-semibold text-sm md:text-base">{topic.title}</span>
+                <ChevronRight size={18} className={activeTopic === idx ? "text-brand-dark" : "text-gray-600"} />
+              </button>
+            ))}
+            <div className="mt-6 p-6 bg-brand-blue/10 border border-brand-blue/20 rounded-2xl">
+              <div className="flex items-center gap-3 text-brand-cyan mb-2">
+                <BookOpen size={20} />
+                <h4 className="font-bold text-sm">Precisa de mais ajuda?</h4>
+              </div>
+              <p className="text-xs text-gray-400 leading-relaxed mb-4">
+                Nosso suporte técnico está disponível para ajudar na sua transição para a operação digital.
+              </p>
+              <a href="https://wa.me/5585987582159" target="_blank" className="text-xs font-bold text-white hover:text-brand-cyan transition-colors underline">Falar com especialista</a>
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="lg:col-span-8">
+            <motion.div
+              key={activeTopic}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="glass p-8 md:p-12 rounded-[2.5rem] min-h-[500px] flex flex-col gap-8"
+            >
+              <div>
+                <h3 className="text-3xl font-bold font-display text-white mb-4">{topics[activeTopic].title}</h3>
+                <p className="text-gray-400 leading-relaxed italic border-l-4 border-brand-cyan pl-6 mb-8">{topics[activeTopic].content.objective}</p>
+              </div>
+
+              {topics[activeTopic].content.steps ? (
+                <div className="space-y-6">
+                  <h4 className="text-brand-cyan font-bold uppercase text-xs tracking-widest">Passo a Passo:</h4>
+                  <div className="grid gap-4">
+                    {topics[activeTopic].content.steps.map((step, sIdx) => (
+                      <div key={sIdx} className="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/5">
+                        <div className="w-8 h-8 rounded-full bg-brand-cyan text-brand-dark flex items-center justify-center font-bold shrink-0 text-sm">{sIdx + 1}</div>
+                        <p className="text-gray-300 text-sm mt-1 leading-relaxed">{step}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {topics[activeTopic].content.sections?.map((section, sIdx) => (
+                    <div key={sIdx} className="p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-brand-cyan/30 transition-colors">
+                      <h4 className="text-brand-cyan font-bold text-sm mb-2">{section.subtitle}</h4>
+                      <p className="text-gray-400 text-xs leading-relaxed">{section.text}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="mt-auto pt-8 border-t border-white/5 flex items-center justify-between">
+                <span className="text-[10px] text-gray-500 font-mono">DevARO Nuvem • Tutorial do Lojista</span>
+                <div className="flex items-center gap-2 text-brand-cyan text-xs font-bold">
+                  <CheckCircle2 size={14} /> Operação Conectada
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -413,6 +566,7 @@ export default function App() {
             <button onClick={() => scrollToSection("operacional")} className="text-sm font-medium hover:text-brand-cyan transition-colors">Operacional</button>
             <button onClick={() => scrollToSection("pdv")} className="text-sm font-medium hover:text-brand-cyan transition-colors">PDV</button>
             <button onClick={() => scrollToSection("admin")} className="text-sm font-medium hover:text-brand-cyan transition-colors">Admin</button>
+            <button onClick={() => scrollToSection("tutorial")} className="text-sm font-medium hover:text-brand-cyan transition-colors text-brand-cyan font-bold">Tutorial</button>
             <button onClick={() => scrollToSection("tecnico")} className="text-sm font-medium hover:text-brand-cyan transition-colors">Diferenciais</button>
             <a 
               href="https://wa.me/5585987582159" 
@@ -439,6 +593,7 @@ export default function App() {
             <button onClick={() => scrollToSection("operacional")} className="text-left py-2">Operacional</button>
             <button onClick={() => scrollToSection("pdv")} className="text-left py-2">PDV</button>
             <button onClick={() => scrollToSection("admin")} className="text-left py-2">Admin</button>
+            <button onClick={() => scrollToSection("tutorial")} className="text-left py-2 text-brand-cyan font-bold underline">Tutorial</button>
             <button onClick={() => scrollToSection("tecnico")} className="text-left py-2">Diferenciais</button>
             <a 
               href="https://wa.me/5585987582159" 
@@ -745,6 +900,9 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* Tutorial Section */}
+      <TutorialSection />
 
       {/* 4. Diferenciais Técnicos */}
       <section id="tecnico" className="py-24 px-6">
